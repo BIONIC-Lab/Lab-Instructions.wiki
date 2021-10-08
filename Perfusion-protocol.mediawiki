@@ -1,15 +1,19 @@
-=Set-up=  
+=Purpose=
+Perfusions are used to fix the brain tissue for histological analysis. This can allow you to slice the brain and stain for specific markers, which can then be imaged under a confocal microscope. 
+
+=Procedure=
+==Set-up==  
 # PFA (4%) & PBS (1x) from 4C fridge (about 20 min before perfusion)  
 # Insert plungers  
 # Clear lines (PFA then PBS)  
 #* Let PBS run to flush out PFA  
 # Tray and tools  
 # Pressure between 100-120 mmHg  
-=Prep animal=   
+==Prep animal==   
 # Ketamine / xylazine induction (wait 5-10 min)  
 #* Toe pinch
 # Tape down limbs on tray 
-=Surgery=
+==Surgery==
 # Lateral cut below ribs
 # Cut diaphragm 
 # Upward cut
@@ -21,7 +25,7 @@
 # Decapitate 
 # Remove skull skin 
 # Put skull in 40mL of 4% PFA, store in 4C fridge overnight
-=Clean up=
+==Clean up==
 # Put carcass in biohazard bag
 #* PI name, protocol #, date
 # Put bag in carcass bag (-20C)
