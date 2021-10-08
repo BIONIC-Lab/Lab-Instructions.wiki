@@ -1,0 +1,31 @@
+=Set-up=  
+# PFA (4%) & PBS (1x) from 4C fridge (about 20 min before perfusion)  
+# Insert plungers  
+# Clear lines (PFA then PBS)  
+#* Let PBS run to flush out PFA  
+# Tray and tools  
+# Pressure between 100-120 mmHg  
+=Prep animal=   
+# Ketamine / xylazine induction (wait 5-10 min)  
+#* Toe pinch
+# Tape down limbs on tray 
+=Surgery=
+# Lateral cut below ribs
+# Cut diaphragm 
+# Upward cut
+# Hemostat chest overhead (leave nose visible)
+# Insert needle to left ventricle 
+# Cut right atrium 
+# Run PBS, 50 mL– until liver turns white
+# Run PFA, 100-150 mL– until animal is stiff, observe spams in hind limbs and tail
+# Decapitate 
+# Remove skull skin 
+# Put skull in 40mL of 4% PFA, store in 4C fridge overnight
+=Clean up=
+# Put carcass in biohazard bag
+#* PI name, protocol #, date
+# Put bag in carcass bag (-20C)
+# Clean debris 
+# Rinse tools and tray in bleach, let dry
+#* Blood into liquid waste in hood
+# Put away PFA and PBS (4C)
