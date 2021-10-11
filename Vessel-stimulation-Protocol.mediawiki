@@ -1,0 +1,74 @@
+=Purpose=
+The goal of the vessel stimulation project is to understand how stimulation impacts vessel dilation and how this changes throughout the lifetime of an electrode implant. 
+
+=Procedure=
+==Prior to imaging==
+# Turn on laser 30 minutes prior to experiment to allow it to warm up
+#* Turn on red switch on right of computer (indicates laser is on)
+#* Push lever behind monitor
+#* Push blue button on top of computer
+#* Open Prairie 5.4 software
+#* Turn laser power on and wait until button turns green
+#* Turn off room lights
+# Grab animal from room
+# Calibrate laser
+#* Use block to find how many pockels results in 10, 20, and 30 mW
+#* Write into text log file
+# Set up stimulator
+#* Connect appropriate wires and ground (one connected to bench from stimulator)
+==Ready for imaging==
+# Set pockels to between 10-20 mW, zoom to 1x, wavelength to 980nm, and save info to “Vessel Stim” folder, window to 512x512
+# Place animal in stereotax and connect “passive wire” for stimulation
+# Set up animal under objective, add saline between window and objective, and adjust using visual indicators
+# Place oxygen line in front of mouse
+#* Wait until anesthesia trial to move it closer and turn on isoflurane
+#* Also connect filter to oxygen line since you will be using isoflurane
+# Setup LED light and place in front of mouse’s eye
+#* Use eye that is opposite of the recorded hemisphere
+# Close barrier and turn on laser and PMTs
+# Adjust coordinates of image
+#* Load in previous image file and try to align x-y-z plane
+# Set up res galvo with running average
+# Under “Z-device”, change to “Bruker 400 um Piezo”
+# Make sure the “z” coordinate is set to “50” at the top of the imaging window
+#* Can only image from about 50-350um
+# Set up 8 slices with a 40 um step size
+#* This should result in an imaging window from 50-330um
+# Under “Z-series definition” tab, make sure the boxes for “bidirectional in t” and “fastest acquisition” are checked
+# Copy previous text log into new test log and update appropriately 
+# Change saving to “never convert raw files” to speed up acquisition time
+==Baseline trial==
+# Always start data collection with a baseline recording
+# Set z-series to 300-s (should be 987 samples)
+# When ready click “Start T Series”
+==Estim trials==
+# Will always test four stim types: 10 Hz, 10 Hz Burst, 100 Hz, and Theta burst 
+#* Order of these should be random
+# In Prairie View, check the “Start with input trigger,” button
+#* This will cause stimulation from Synapse to trigger recording in Prairie View	
+# Make sure correct stim profiles are set up in Synapse
+#* always indicate the Period last (otherwise, it will reset to an odd value)
+{| 
+!!10 Hz!!10 Hz Burst!!100 Hz!!TBS!!
+|- |PeriodA||100||10||10||10||
+|- |CountA||10||10||100||2||
+|- |Period||1000||100||1000||200||
+|- |Pulse Limit||30||300||30||150||
+|}
+
+# Trigger stimulation from Synapse by clicking into “Preview”, which will also trigger imaging from Prairie View
+==Visual stim trials==
+# Make sure device is connected to A-M systems stimulator
+# Setting should be 10 x2 for delay, 10 x2 for burst width, 10-2 x 2.5 for pulse width, 10-1 x 1 for period
+#* These settings should result in 25ms pulses (pulse width) delivered within 100ms (period) for 20s (burst width) separated by 20s of silence (delay)
+# For visual stimulation, only one trigger works which needs to be plugged in to trigger activation
+==Anesthesia trials==
+# Move oxygen line closer to animal’s nose
+#* The animal may reach up and grab the device, which can move the imaging window
+#** To account for this, check the imaging window with Prairie View after set-up to ensure the window is in the same spot
+# Turn on oxygen without isoflurane
+#* Wait at least 30-s before imaging to allow any vessel dilation caused by oxygen administration to subside
+# Begin a T-series and time with a stopwatch
+#* After 30-s of baseline recording, turn on isoflurane to 2.5%
+#* After 60-s of isoflurane administration, turn off isoflurane
+#* Continue to record post-isoflurane for 90-s
