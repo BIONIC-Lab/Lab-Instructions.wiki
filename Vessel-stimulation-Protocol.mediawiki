@@ -12,24 +12,38 @@ The goal of the vessel stimulation project is to understand how stimulation impa
 #* Turn off room lights
 # Grab animal from room
 # Calibrate laser
-#* Use block to find how many pockels results in 10, 20, and 30 mW
+#* Set up power meter on top of block and have objective just touching sides of device
+#* Zero power meter and set to correct wavelength before opening shutters
+#* Under "Maintenance" switch "Galvo" to "Center" and "Manual Shutter" to "Open"
+#* Find pockels that results in 10, 20, and 30 mW and record in .txt file (on desktop)
 #* Write into text log file
+#* Repeat above steps for "Res Galvo"
 # Set up stimulator
 #* Connect appropriate wires and ground (one connected to bench from stimulator)
 ==Ready for imaging==
 # Set pockels to between 10-20 mW, zoom to 1x, wavelength to 980nm, and save info to “Vessel Stim” folder, window to 512x512
 # Place animal in stereotax and connect “passive wire” for stimulation
-# Set up animal under objective, add saline between window and objective, and adjust using visual indicators
-# Place oxygen line in front of mouse
-#* Wait until anesthesia trial to move it closer and turn on isoflurane
+# Place oxygen line in position
+#* Should be barely balancing on the edge to allow enough space for mouse to fit under objective
+#* Wait until anesthesia trial to move nose cone closer and turn on isoflurane
 #* Also connect filter to oxygen line since you will be using isoflurane
+#* Once in position, tape down the device to stabilize
+# Set up animal under objective, add saline between window and objective, and adjust using visual indicators
+#* Once animal is in position, tape down stereotax for stability
+#* Make sure shutters are open for viewing, filter is set to "4," and XCite is set to correct position
+#* Adjust window to position where electrode is visible
 # Setup LED light and place in front of mouse’s eye
 #* Use eye that is opposite of the recorded hemisphere
-# Close barrier and turn on laser and PMTs
-# Adjust coordinates of image
-#* Load in previous image file and try to align x-y-z plane
-# Set up res galvo with running average
+# Switch filter to "1," push in plungers, and turn down XCite power
+# Close barrier and close Prairie View
+# Turn Piezo motor on (behind monitor) and reopen Prairie View
+# Now, open laser shutter and turn on PMTs
+#* PMTs need to be turned on in Prairie View and on the panel
 # Under “Z-device”, change to “Bruker 400 um Piezo”
+# Set up res galvo and set running average to 8
+# Turn Pockels to somewhere between 10 and 20 mW and then switch on "LiveScan"
+# With LiveScan on, adjust coordinates of image to match previous days
+#* Load in previous image file and try to align x-y-z plane
 # Make sure the “z” coordinate is set to “50” at the top of the imaging window
 #* Can only image from about 50-350um
 # Set up 8 slices with a 40 um step size
@@ -37,6 +51,7 @@ The goal of the vessel stimulation project is to understand how stimulation impa
 # Under “Z-series definition” tab, make sure the boxes for “bidirectional in t” and “fastest acquisition” are checked
 # Copy previous text log into new test log and update appropriately 
 # Change saving to “never convert raw files” to speed up acquisition time
+# Click "Calibrate Piezo" before starting any trials
 ==Baseline trial==
 # Always start data collection with a baseline recording
 # Set z-series to 300-s (should be 987 samples)
@@ -44,24 +59,28 @@ The goal of the vessel stimulation project is to understand how stimulation impa
 ==Estim trials==
 # Will always test four stim types: 10 Hz, 10 Hz Burst, 100 Hz, and Theta burst 
 #* Order of these should be random
+# In Prairie View, change to "save automatically"
+#* This will provide a good buffer between stim trials
 # In Prairie View, check the “Start with input trigger,” button
 #* This will cause stimulation from Synapse to trigger recording in Prairie View	
 # Make sure correct stim profiles are set up in Synapse
+#* To do this, will need to go into and out of "Preview" to adjust parameters without delivering stimulation
+#* For all stimulation, pulses should be set to _%:_%:_%, amplitude should be set to 10 (2 nC), 
 #* always indicate the Period last (otherwise, it will reset to an odd value)
 {| 
 !!10 Hz!!10 Hz Burst!!100 Hz!!TBS!!
 |- |PeriodA||100||10||10||10||
 |- |CountA||10||10||100||2||
-|- |Period||1000||100||1000||200||
-|- |Pulse Limit||30||300||30||150||
+|- |Period||1000||1000||1000||200||
+|- |Pulse Limit||30||30||30||150||
 |}
-
+# Once everything is set-up, click "Start T-Series" in Prairie View
 # Trigger stimulation from Synapse by clicking into “Preview”, which will also trigger imaging from Prairie View
 ==Visual stim trials==
 # Make sure device is connected to A-M systems stimulator
-# Setting should be 10 x2 for delay, 10 x2 for burst width, 10-2 x 2.5 for pulse width, 10-1 x 1 for period
+# Setting should be 10 x2 for delay, 10 x2 for burst width, 10^2 x 2.5 for pulse width, 10^1 x 1 for period
 #* These settings should result in 25ms pulses (pulse width) delivered within 100ms (period) for 20s (burst width) separated by 20s of silence (delay)
-# For visual stimulation, only one trigger works which needs to be plugged in to trigger activation
+# For visual stimulation, turn on A-M systems box and the click "Start T-Series" from Prairie View
 ==Anesthesia trials==
 # Move oxygen line closer to animal’s nose
 #* The animal may reach up and grab the device, which can move the imaging window
@@ -72,3 +91,7 @@ The goal of the vessel stimulation project is to understand how stimulation impa
 #* After 30-s of baseline recording, turn on isoflurane to 2.5%
 #* After 60-s of isoflurane administration, turn off isoflurane
 #* Continue to record post-isoflurane for 90-s
+==Transfer Data==
+# Once data collection is complete, in Prairie View, run "Batch convert raw files"
+#* This will convert the raw files that were not processed previously
+# When batch conversion is complete, transfer folder from "RawData" to "Temp" under correct folder location
